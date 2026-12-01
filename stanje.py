@@ -23,20 +23,30 @@ PALETA = {
 }
 
 
-def kreiraj_pocetno_stanje(n, k, prvi_igrac=P1):
+def kreiraj_pocetno_stanje(n, k, prvi_igrac=P1, ko_prvi="covek"):
     tabla = []
     for r in range(n):
         red = []
         for c in range(n):
             red.append([random.randrange(k), NEUTRALNO])
         tabla.append(red)
+    while tabla[n-1][n-1][0]==tabla[0][0][0]:
+        tabla[n-1][n-1][0]=random.randrange(k)
+
     tabla[0][0][1] = P1
     tabla[n - 1][n - 1][1] = P2
+    if ko_prvi == "covek":
+       igraci = {prvi_igrac: "covek", drugi_igrac(prvi_igrac): "racunar"}
+    else:
+       igraci = {prvi_igrac: "racunar", drugi_igrac(prvi_igrac): "covek"}        
+    
     return {
         "n": n,
         "k": k,
+        "paleta": {i: PALETA[i] for i in range(k)},
         "tabla": tabla,
         "na_potezu": prvi_igrac,
+        "igraci": igraci,
     }
 
 
@@ -169,7 +179,7 @@ def napravi_inicijalno_stanje():
     ko_prvi = izbor_ko_igra_prvi()
     prvi_igrac = izbor_P1_ili_P2()
     novo_stanje = kreiraj_pocetno_stanje(
-        parametri[0], parametri[1], prvi_igrac)
+        parametri[0], parametri[1], prvi_igrac, ko_prvi)
     return (novo_stanje, ko_prvi)
 
 def validan_potez(stanje, igrac, boja):

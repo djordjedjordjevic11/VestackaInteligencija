@@ -1,6 +1,7 @@
 import tkinter as tk
 from stanje import napravi_inicijalno_stanje, P1, P2, PALETA, validan_potez,kraj_igre, dozvoljeni_potezi
 from interface import prikazi_tablu, prikazi_izbor_boje, prikazi_igraca_na_potezu, prikazi_kraj_igre
+from tkinter import messagebox
 
 stanje, ko_prvi=napravi_inicijalno_stanje()
 
@@ -18,18 +19,18 @@ print("Dozvoljeni potezi: ", dozvoljeni_potezi(stanje, igrac))
 
 prikazi_tablu(prozor, stanje)
 prikazi_igraca_na_potezu(prozor, stanje["na_potezu"])
-kraj, pobednik=kraj_igre(stanje)
-
-if kraj:
-  prikazi_kraj_igre(prozor, pobednik)
 
 def obradi_izbor(boja):
     igrac=stanje["na_potezu"]
     if validan_potez(stanje, igrac, boja):
-     print("Ispravan potez, izabrana je boja: ", boja)
+     messagebox.showinfo("Ispravan potez, izabrana je boja: "+ str(boja))
     else:
-     print("Nedozvoljen potez!")
+     messagebox.showinfo("Greska", "Nedozvoljen potez!")
 prikazi_izbor_boje(prozor, stanje, stanje["na_potezu"], obradi_izbor)
+
+kraj, pobednik=kraj_igre(stanje)
+if kraj:
+  prikazi_kraj_igre(prozor, pobednik)
 
 
 prozor.mainloop()

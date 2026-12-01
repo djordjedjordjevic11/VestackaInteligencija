@@ -2,7 +2,7 @@ import tkinter as tk;
 from tkinter import messagebox
 from stanje import dozvoljeni_potezi
 
-from stanje import PALETA, P1, P2
+from stanje import PALETA, P1, P2, NEUTRALNO
 
 
 
@@ -68,24 +68,45 @@ def prikazi_tablu(prozor, stanje):
             y1=r*velicina_polja
             x2=x1+velicina_polja
             y2=y1+velicina_polja
+            cx=x1+velicina_polja//2
+            cy=y1+velicina_polja//2
 
             platno.create_rectangle(
                 x1+2, y1+2, x2-2, y2-2,
                 fill=boja,
                 outline=boja
             )
+
+            if vlasnik==NEUTRALNO:
+                continue
+
             if vlasnik==P1:
+                popuna="black"
+                tekst="P1"
+                boja_teksta="white"
+            else:
+                popuna="white"
+                tekst="P2"
+                boja_teksta="black"
+
+            if (r==0 and c==0) or (r==n-1 and c==n-1):
+                rr=max(8, velicina_polja//3)
                 platno.create_oval(
-                    x1+15, y1+15,
-                    x1+25, y1+25,
-                    fill="black",
+                    cx-rr, cy-rr, cx+rr, cy+rr,
+                    fill=popuna,
                     outline="black"
                 )
-            elif vlasnik==P2:
+                platno.create_text(
+                    cx, cy,
+                    text=tekst,
+                    fill=boja_teksta,
+                    font=("Arial", max(6, rr//2), "bold")
+                )
+            else:
+                rr=max(2, velicina_polja//6)
                 platno.create_oval(
-                    x1+15, y1+15,
-                    x1+25, y1+25,
-                    fill="white",
+                    cx-rr, cy-rr, cx+rr, cy+rr,
+                    fill=popuna,
                     outline="black"
                 )
 def prikazi_igraca_na_potezu(prozor, igrac):
