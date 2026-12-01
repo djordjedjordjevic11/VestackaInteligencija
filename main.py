@@ -23,7 +23,7 @@ prikazi_igraca_na_potezu(prozor, stanje["na_potezu"])
 def obradi_izbor(boja):
     igrac=stanje["na_potezu"]
     if validan_potez(stanje, igrac, boja):
-     messagebox.showinfo("Ispravan potez, izabrana je boja: "+ str(boja))
+     messagebox.showinfo("Potez", "Ispravan potez, izabrana je boja: "+ str(boja))
     else:
      messagebox.showinfo("Greska", "Nedozvoljen potez!")
 prikazi_izbor_boje(prozor, stanje, stanje["na_potezu"], obradi_izbor)
