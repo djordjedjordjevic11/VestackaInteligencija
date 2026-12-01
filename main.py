@@ -23,13 +23,10 @@ kraj, pobednik=kraj_igre(stanje)
 if kraj:
   prikazi_kraj_igre(prozor, pobednik)
 
-
-
-
 def obradi_izbor(boja):
     igrac=stanje["na_potezu"]
     if validan_potez(stanje, igrac, boja):
-     print("Izabrana je boja: ", boja)
+     print("Ispravan potez, izabrana je boja: ", boja)
     else:
      print("Nedozvoljen potez!")
 prikazi_izbor_boje(prozor, stanje, stanje["na_potezu"], obradi_izbor)
