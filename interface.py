@@ -41,23 +41,18 @@ def prikazi_izbor_boje(prozor, stanje, igrac, callback):
             column=boja,
             padx=5
         )
-def prikazi_tablu(prozor, stanje):
+def prikazi_tablu(platno, stanje):
 
     n=stanje["n"]
     tabla=stanje["tabla"]
 
     velicina_polja=min(50, 550//n)
 
-    sirina=n*velicina_polja
-    visina=n*velicina_polja
-
-
-    platno=tk.Canvas(
-        prozor,
-        width=sirina,
-        height=visina
+    platno.delete("all")
+    platno.config(
+        width=n*velicina_polja,
+        height=n*velicina_polja
     )
-    platno.pack()
 
     for r in range(n):
         for c in range(n):

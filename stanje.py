@@ -30,9 +30,7 @@ def kreiraj_pocetno_stanje(n, k, prvi_igrac=P1, ko_prvi="covek"):
         for c in range(n):
             red.append([random.randrange(k), NEUTRALNO])
         tabla.append(red)
-    while tabla[n-1][n-1][0]==tabla[0][0][0]:
-        tabla[n-1][n-1][0]=random.randrange(k)
-
+        
     tabla[0][0][1] = P1
     tabla[n - 1][n - 1][1] = P2
     if ko_prvi == "covek":
