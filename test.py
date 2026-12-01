@@ -148,3 +148,16 @@ print("TEST 10 - Kraj igre:", kraj_igre(stanje10))
 # Očekujemo:
 # Dozvoljeni potezi: [1]
 # Kraj igre: (False, NEUTRALNO)
+
+#TEST 11: početno stanje
+s = kreiraj_pocetno_stanje(5, 4, P1, "covek")
+print("TEST 11:",
+      len(polja_igraca(s, P1)) == 1,
+      len(polja_igraca(s, P2)) == 1,
+      s["tabla"][0][0][1] == P1,
+      s["tabla"][4][4][1] == P2)
+# Očekujemo: True True True True
+
+# TEST 12: validan_potez
+print("TEST 12:", validan_potez(stanje1, P1, 1), validan_potez(stanje1, P1, 0))
+# Očekujemo: True False

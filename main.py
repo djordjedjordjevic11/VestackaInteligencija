@@ -5,16 +5,6 @@ from tkinter import messagebox
 
 stanje, ko_prvi=napravi_inicijalno_stanje()
 
-n = stanje["n"]
-
-if n >= 3:
-    # P1 osvaja dva polja
-    stanje["tabla"][0][1][1] = P1
-    stanje["tabla"][1][0][1] = P1
-
-    # P2 osvaja dva polja
-    stanje["tabla"][n-1][n-2][1] = P2
-    stanje["tabla"][n-2][n-1][1] = P2
 
 if ko_prvi=="covek":
     print("Prvi igra covek")
